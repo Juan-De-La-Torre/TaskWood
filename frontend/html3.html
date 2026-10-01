@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskWood - Panel</title>
+
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+
+    <!-- ===== BARRA LATERAL ===== -->
+    <aside class="sidebar">
+        <div class="logo">Task<span>Wood</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Inventario</a></li>
+                <li><a href="#">Pedidos</a></li>
+                <li><a href="#">Despachos</a></li>
+                <li><a href="#">Reportes</a></li>
+                <li><a href="#">Usuarios</a></li>
+            </ul>
+        </nav>
+        <!-- Opcional: perfil o cierre -->
+        <div style="margin-top: auto; font-size: 0.85rem; color: #6b6b6b; border-top: 1px solid #ece6de; padding-top: 1rem;">
+            Encargado: Ana
+        </div>
+    </aside>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="main">
+
+        <!-- ================================================== -->
+        <!-- PANTALLA 1: REGISTRO DE PEDIDOS (CU02) -->
+        <!-- ================================================== -->
+        <section>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Registro de pedidos</h2>
+                        <span class="sub">Área comercial - CU02</span>
+                    </div>
+                </div>
+
+                <!-- Datos del pedido -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cliente">Cliente</label>
+                        <select id="cliente">
+                            <option>Seleccionar cliente...</option>
+                            <option>Muebles La Casa</option>
+                            <option>Hogar & Diseño</option>
+                            <option>Taller Don Pepe</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha">Fecha del pedido</label>
+                        <input type="date" id="fecha" value="2026-06-21" />
+                    </div>
+                    <div class="form-group">
+                        <label for="producto">Producto</label>
+                        <input type="text" id="producto" placeholder="Buscar producto..." />
+                    </div>
+                    <div class="form-group" style="flex: 0 1 100px;">
+                        <label for="cantidad">Cantidad</label>
+                        <input type="number" id="cantidad" value="0" min="0" />
+                    </div>
+                    <div>
+                        <button class="btn" style="margin-top: 1.6rem;">+ Agregar al pedido</button>
+                    </div>
+                </div>
+
+                <!-- Estado y total -->
+                <div class="flex gap-1" style="flex-wrap: wrap; margin-bottom: 1rem;">
+                    <span style="font-weight: 500;">Estado inicial:</span>
+                    <span style="background: #ece6de; padding: 0.2rem 1rem; border-radius: 20px; font-size: 0.85rem;">Pendiente</span>
+                    <span style="margin-left: auto; font-weight: 600; font-size: 1.1rem;">Total: <span style="color: #C97B36;">$ 1.380.000</span></span>
+                </div>
+
+                <!-- Detalle del pedido (tabla) -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio unit.</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cama doble en pino</td>
+                                <td>2</td>
+                                <td>$450.000</td>
+                                <td>$900.000</td>
+                            </tr>
+                            <tr>
+                                <td>Mesa de noche roble</td>
+                                <td>4</td>
+                                <td>$120.000</td>
+                                <td>$480.000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Acciones -->
+                <div class="actions-group">
+                    <button class="btn btn-outline">Cancelar</button>
+                    <button class="btn btn-outline">Guardar borrador</button>
+                    <button class="btn" style="margin-left: auto;">Confirmar pedido</button>
+                </div>
+                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #6b6b6b;">
+                    Pantalla 03 - Registro de pedidos - Captura y detalle del pedido del cliente
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================== -->
+        <!-- PANTALLA 2: GESTIÓN DE INVENTARIO (CU03) -->
+        <!-- ================================================== -->
+        <section>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2>Gestión de inventario</h2>
+                        <span class="sub">Encargado de inventario - CU03</span>
+                    </div>
+                </div>
+
+                <!-- Barra de búsqueda y filtro -->
+                <div class="form-row" style="margin-bottom: 1.2rem;">
+                    <div class="form-group" style="flex: 2;">
+                        <label for="buscar">Buscar producto</label>
+                        <input type="text" id="buscar" placeholder="Buscar producto..." />
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label for="filtro">Filtro</label>
+                        <select id="filtro">
+                            <option>Todas</option>
+                            <option>Madera</option>
+                            <option>Herrajes</option>
+                            <option>Acabados</option>
+                            <option>Colchones</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Alerta de stock mínimo -->
+                <div class="alert">
+                    <span class="icon">⚠️</span>
+                    <span><strong>Alerta:</strong> 3 productos por debajo del stock mínimo</span>
+                </div>
+
+                <!-- Tabla de inventario -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock actual</th>
+                                <th>Stock mínimo</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tabla de madera roble</td>
+                                <td>Madera</td>
+                                <td>12</td>
+                                <td>5</td>
+                                <td><a href="#" style="color: #C97B36; text-decoration: none; font-weight: 500;">Ver / Editar</a></td>
+                            </tr>
+                            <tr>
+                                <td>Bisagra metálica 3 pulg</td>
+                                <td>Herrajes</td>
+                                <td style="color: #b13e3e; font-weight: 600;">2</td>
+                                <td>10</td>
+                                <td><a href="#" style="color: #C97B36; text-decoration: none; font-weight: 500;">Ver / Editar</a></td>
+                            </tr>
+                            <tr>
+                                <td>Barniz mate 1L</td>
+                                <td>Acabados</td>
+                                <td>30</td>
+                                <td>15</td>
+                                <td><a href="#" style="color: #C97B36; text-decoration: none; font-weight: 500;">Ver / Editar</a></td>
+                            </tr>
+                            <tr>
+                                <td>Colchón espuma 1.5 plz</td>
+                                <td>Colchones</td>
+                                <td>8</td>
+                                <td>4</td>
+                                <td><a href="#" style="color: #C97B36; text-decoration: none; font-weight: 500;">Ver / Editar</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-footer">
+                    <span>Mostrando 1-4 de 48 productos</span>
+                    <div class="flex gap-1">
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.9rem;">Anterior</button>
+                        <button class="btn btn-outline" style="padding: 0.3rem 0.9rem;">Siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

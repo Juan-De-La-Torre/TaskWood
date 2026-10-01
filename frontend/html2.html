@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Taskwood - Inventario</title>
+
+<link rel="stylesheet" href="styles2.css">
+
+</head>
+
+<body>
+
+
+<header class="header">
+
+<div class="logo">
+LOGO TASKWOOD
+</div>
+
+
+<div class="user">
+YA
+</div>
+
+</header>
+
+
+
+<div class="container">
+
+
+
+<aside class="sidebar">
+
+<h4>MENU PRINCIPAL</h4>
+
+
+<a class="active">Inventario</a>
+
+<a>Pedidos</a>
+
+<a>Despachos</a>
+
+<a>Reportes</a>
+
+<a>Usuarios</a>
+
+
+</aside>
+
+
+
+
+<main class="content">
+
+
+<h1>Gestion de inventario</h1>
+
+<p class="subtitulo">
+Encargado de inventario - CU03
+</p>
+
+
+
+<div class="top">
+
+
+<div class="filtros">
+
+
+<input type="text" id="buscarProducto" placeholder="Buscar producto...">
+
+
+<select id="filtroCategoria">
+
+<option>Todas</option>
+
+<option>Madera</option>
+
+<option>Herrajes</option>
+
+<option>Colchones</option>
+
+</select>
+
+
+</div>
+
+
+
+<button class="btn" id="btnNuevoProducto">
++ Nuevo producto
+</button>
+
+
+</div>
+
+
+
+<div class="alerta">
+
+⚠ Alerta: 3 productos por debajo del stock mínimo
+
+</div>
+
+
+
+
+<table id="tablaProductos">
+
+
+<thead>
+
+<tr>
+
+<th>Producto</th>
+<th>Categoria</th>
+<th>Stock actual</th>
+<th>Stock mínimo</th>
+<th>Accion</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody id="listaProductos">
+
+
+</tbody>
+
+</table>
+
+
+
+<p class="footer">
+
+Mostrando 1-4 de 48 productos
+
+</p>
+
+
+
+<div class="paginacion">
+
+<div class="page">&lt;</div>
+
+<div class="page activo">1</div>
+
+<div class="page">2</div>
+
+<div class="page">&gt;</div>
+
+</div>
+
+
+
+</main>
+
+</div>
+
+<!-- ==========================
+     MODAL NUEVO PRODUCTO
+========================== -->
+<div class="modal oculto" id="modalProducto">
+
+    <div class="modal-contenido">
+
+        <h2>Nuevo Producto</h2>
+
+        <label>Nombre</label>
+        <input type="text" id="nombreProducto">
+
+        <label>Categoría</label>
+        <select id="categoriaProducto">
+            <option>Madera</option>
+            <option>Herrajes</option>
+            <option>Acabados</option>
+            <option>Colchones</option>
+        </select>
+
+        <label>Stock</label>
+        <input type="number" id="stockProducto">
+
+        <label>Stock mínimo</label>
+        <input type="number" id="stockMinimoProducto">
+
+        <div class="botones-modal">
+
+            <button id="btnCancelar">Cancelar</button>
+
+            <button id="btnGuardarProducto">
+                Guardar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/inventario.js"></script>
+</body>
+</html>

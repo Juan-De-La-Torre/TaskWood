@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+}
+
+/* Barra superior */
+.top-bar {
+    background: #e6e6e6;
+    padding: 15px 30px;
+    border-bottom: 1px solid #ccc;
+}
+
+.logo {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+}
+
+/* Caja login */
+.login-box {
+    background: white;
+    padding: 30px;
+    width: 350px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Inputs */
+label {
+    font-size: 13px;
+    display: block;
+    margin-top: 10px;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+}
+
+/* Password */
+.password-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.password-box .show {
+    font-size: 12px;
+    cursor: pointer;
+    color: blue;
+}
+
+/* opciones */
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.options a {
+    text-decoration: none;
+    color: blue;
+}
+
+/* botón */
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #777;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #555;
+}
+
+/* error */
+.error {
+    margin-top: 10px;
+    background: #ffd6d6;
+    color: red;
+    padding: 8px;
+    font-size: 12px;
+    text-align: center;
+    border: 1px dashed red;
+}
+
+/* roles */
+.roles {
+    margin-top: 10px;
+    font-size: 10px;
+    text-align: center;
+    color: #666;
+}
+
+.oculto {
+    display: none;
+}
