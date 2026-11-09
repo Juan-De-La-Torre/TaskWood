@@ -38,3 +38,9 @@ cd backend && npm test
 | GET | /productos, /productos/:id | autenticado |
 | POST, PUT, DELETE | /productos[/:id] | administrador, inventario |
 | GET, POST, PATCH | /usuarios[/:id] | administrador |
+
+## Despliegue
+- **Local:** ver "Puesta en marcha". El backend también sirve el frontend: http://localhost:3000
+- **Docker:** `docker compose up --build` y luego `docker compose exec app node scripts/seed.js`
+- **Nube (Render + MongoDB Atlas):** ver el documento de la evidencia GA8-220501096-AA1-EV02, sección 7.
+- **Pruebas de integración:** `MONGODB_URI_TEST=mongodb://127.0.0.1:27017/taskwood_test npm run test:integration`

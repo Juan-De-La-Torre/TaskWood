@@ -72,9 +72,9 @@ describe("PUT y DELETE /productos/:id", () => {
 });
 
 describe("rutas generales", () => {
-  test("GET / responde servidor activo", async () => {
-    const res = await request(app).get("/");
-    expect(res.text).toMatch(/Taskwood/);
+  test("GET /salud responde servidor activo", async () => {
+    const res = await request(app).get("/salud");
+    expect(res.body.estado).toBe("ok");
   });
   test("404 en ruta inexistente", async () => {
     const res = await request(app).get("/clientes");

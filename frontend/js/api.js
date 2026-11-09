@@ -1,7 +1,10 @@
 // ============================
 // Utilidades compartidas: API, sesión y seguridad
 // ============================
-const API_URL = "http://localhost:3000";
+// Si el frontend lo sirve el backend (despliegue) se usa el mismo origen.
+// Si se abre como archivo o con Live Server (puertos 5500-5502) se apunta a localhost:3000.
+const ENTORNO_LOCAL = window.location.protocol === "file:" || ["5500", "5501", "5502"].includes(window.location.port);
+const API_URL = ENTORNO_LOCAL ? "http://localhost:3000" : "";
 
 const Sesion = {
     guardar(token, usuario) {
