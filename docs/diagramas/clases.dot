@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; fontname="Arial"; node [shape=record, fontname="Arial", fontsize=11, style=filled, fillcolor="#FBF3E8", color="#7A4A1E"]; edge [fontname="Arial", fontsize=10, color="#7A4A1E"];
+Producto [label="{Producto|+ _id: ObjectId\l+ nombre: String\l+ categoria: Enum\l+ stock: Number\l+ minimo: Number\l+ createdAt / updatedAt: Date\l|(stock ≤ minimo → «Stock bajo»)\l}"];
+Usuario [label="{Usuario|+ _id: ObjectId\l+ nombre: String\l+ correo: String «único»\l- passwordHash: String\l+ rol: Enum\l+ activo: Boolean\l|}"];
+ProductosController [label="{ProductosController|listar()\lobtener()\lcrear()\lactualizar()\leliminar()\l}", fillcolor="#E8F0FB"];
+UsuariosController [label="{UsuariosController|listar()\lcrear()\lasignarRol()\l}", fillcolor="#E8F0FB"];
+AuthController [label="{AuthController|login()\l}", fillcolor="#E8F0FB"];
+AuthService [label="{AuthService|hashPassword()\lgenerarToken()\lautenticar()\l}", fillcolor="#EAF5E8"];
+Validators [label="{Validators|validarProducto()\lvalidarCorreo()\l}", fillcolor="#EAF5E8"];
+Middleware [label="{Middleware auth|verificarToken()\lpermitirRoles()\l}", fillcolor="#F5E8F0"];
+ProductosController -> Producto [label="usa"]; ProductosController -> Validators;
+UsuariosController -> Usuario [label="usa"]; UsuariosController -> AuthService; UsuariosController -> Validators;
+AuthController -> AuthService; AuthService -> Usuario;
+Middleware -> Usuario [style=dashed, label="rol del token"];
+}

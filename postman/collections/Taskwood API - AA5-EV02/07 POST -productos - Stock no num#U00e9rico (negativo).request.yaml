@@ -1,0 +1,23 @@
+$kind: http-request
+name: 07 POST /productos - Stock no numérico (negativo)
+description: "Prueba negativa: tipo de dato inválido (CastError)."
+url: http://localhost:3000/productos
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Lija",
+      "categoria": "Insumos",
+      "stock": "abc",
+      "minimo": 2
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 500", () => pm.response.to.have.status(500));
+      pm.test("Mensaje de error", () => pm.expect(pm.response.json().mensaje).to.eql("Error al guardar el producto"));
+    language: text/javascript
+order: 7000

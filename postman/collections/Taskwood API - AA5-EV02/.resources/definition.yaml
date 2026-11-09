@@ -1,0 +1,4 @@
+$kind: collection
+description: Pruebas de la API REST de Taskwood (Node.js + Express + MongoDB/Mongoose). Ejecutar con la base de datos limpia.
+variables:
+  producto_id: ""

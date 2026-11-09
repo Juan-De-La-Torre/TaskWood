@@ -1,0 +1,10 @@
+$kind: http-request
+name: 11 DELETE /productos/:id - Aún no implementado
+description: El frontend indica que DELETE/PUT se implementarán después.
+url: http://localhost:3000/productos/{{producto_id}}
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 404 (DELETE aún no implementado)", () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 11000

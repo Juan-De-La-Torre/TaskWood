@@ -1,0 +1,17 @@
+$kind: http-request
+name: 05 GET /productos - Verifica productos guardados
+description: Confirma persistencia en MongoDB.
+url: http://localhost:3000/productos
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      const d = pm.response.json();
+      pm.test("Hay 2 productos", () => pm.expect(d).to.have.lengthOf(2));
+      pm.test("Cada producto tiene _id, nombre, categoria, stock y minimo", () => d.forEach(p => pm.expect(p).to.include.all.keys("_id","nombre","categoria","stock","minimo")));
+      pm.test("Tipos de dato correctos", () => d.forEach(p => { pm.expect(p.nombre).to.be.a("string"); pm.expect(p.stock).to.be.a("number"); pm.expect(p.minimo).to.be.a("number"); }));
+      pm.test("Datos coinciden con lo enviado", () => { const t = d.find(p => p.nombre === "Tablero MDF 15mm"); pm.expect(t).to.exist; pm.expect(t.categoria).to.eql("Madera"); pm.expect(t.stock).to.eql(25); pm.expect(t.minimo).to.eql(10); });
+      pm.collectionVariables.set("producto_id", d[0]._id);
+    language: text/javascript
+order: 5000

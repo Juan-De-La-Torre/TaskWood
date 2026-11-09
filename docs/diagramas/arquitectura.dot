@@ -1,0 +1,6 @@
+digraph G { rankdir=TB; fontname="Arial"; node [shape=box, style="filled", fontname="Arial", fontsize=12, color="#7A4A1E", width=5]; edge [color="#7A4A1E"];
+p [label="CAPA DE PRESENTACIÓN\nHTML · CSS · JavaScript (fetch)", fillcolor="#E8F0FB"];
+n [label="CAPA DE NEGOCIO / API\nExpress: routes → middlewares → controllers → services", fillcolor="#EAF5E8"];
+d [label="CAPA DE DATOS\nMongoose (modelos) → MongoDB", fillcolor="#FBF3E8"];
+p -> n [label=" HTTP/JSON + JWT"]; n -> d;
+}

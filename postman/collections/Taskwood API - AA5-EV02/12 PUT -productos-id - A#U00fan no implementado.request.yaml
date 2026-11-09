@@ -1,0 +1,18 @@
+$kind: http-request
+name: 12 PUT /productos/:id - Aún no implementado
+description: Ídem.
+url: http://localhost:3000/productos/{{producto_id}}
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "stock": 30
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 404 (PUT aún no implementado)", () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 12000

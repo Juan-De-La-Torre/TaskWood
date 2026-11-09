@@ -1,0 +1,22 @@
+$kind: http-request
+name: 06 POST /productos - Falta campo nombre (negativo)
+description: "Prueba negativa: validación required de Mongoose. Observación: lo ideal sería 400."
+url: http://localhost:3000/productos
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "categoria": "Madera",
+      "stock": 5,
+      "minimo": 2
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 500 (la API no valida y responde error)", () => pm.response.to.have.status(500));
+      pm.test("Mensaje de error", () => pm.expect(pm.response.json().mensaje).to.eql("Error al guardar el producto"));
+    language: text/javascript
+order: 6000

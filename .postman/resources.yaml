@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: a286b2f1-c102-4855-8cd2-2067a8458925
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Taskwood API - AA5-EV02: d20c3d69-d9e8-42a9-b6ee-0336a8de2643
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

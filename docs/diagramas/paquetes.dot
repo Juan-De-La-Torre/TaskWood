@@ -1,0 +1,8 @@
+digraph G { compound=true; fontname="Arial"; node [shape=tab, fontname="Arial", fontsize=11, style=filled, fillcolor="#FBF3E8", color="#7A4A1E"]; edge [color="#7A4A1E", style=dashed, arrowhead=open];
+subgraph cluster_f { label="frontend"; style=rounded; color="#7A4A1E"; html [label="html (login, inventario)"]; js [label="js (api, login, inventario)"]; css [label="css (estilos)"]; }
+subgraph cluster_b { label="backend/src"; style=rounded; color="#7A4A1E"; routes; controllers; services; middlewares; models; utils; config; }
+subgraph cluster_t { label="backend/tests"; style=rounded; color="#7A4A1E"; tests [label="pruebas unitarias (Jest)"]; }
+html -> css; html -> js; js -> routes [label="HTTP/JSON"];
+routes -> middlewares; routes -> controllers; controllers -> services; controllers -> models; controllers -> utils; services -> models; services -> config; middlewares -> config;
+tests -> controllers; tests -> middlewares; tests -> utils;
+}

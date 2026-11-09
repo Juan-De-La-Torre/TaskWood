@@ -1,0 +1,23 @@
+$kind: http-request
+name: 04 POST /productos - Crear producto con stock bajo
+description: Producto con stock <= mínimo (el frontend lo marca como "Stock Bajo").
+url: http://localhost:3000/productos
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Bisagra cobre 3\"",
+      "categoria": "Herrajes",
+      "stock": 3,
+      "minimo": 8
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201 Created", () => pm.response.to.have.status(201));
+      pm.test("Mensaje de confirmación", () => pm.expect(pm.response.json().mensaje).to.eql("Producto guardado correctamente"));
+    language: text/javascript
+order: 4000

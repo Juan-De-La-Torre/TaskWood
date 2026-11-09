@@ -1,0 +1,17 @@
+$kind: http-request
+name: 08 POST /productos - Cuerpo vacío (negativo)
+description: "Prueba negativa: sin campos."
+url: http://localhost:3000/productos
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 500", () => pm.response.to.have.status(500));
+      pm.test("Mensaje de error", () => pm.expect(pm.response.json().mensaje).to.eql("Error al guardar el producto"));
+    language: text/javascript
+order: 8000

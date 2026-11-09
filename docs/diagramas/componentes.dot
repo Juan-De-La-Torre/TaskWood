@@ -1,0 +1,7 @@
+digraph G { rankdir=LR; fontname="Arial"; node [shape=component, fontname="Arial", fontsize=11, style=filled, fillcolor="#FBF3E8", color="#7A4A1E"]; edge [color="#7A4A1E", fontname="Arial", fontsize=10];
+nav [label="Navegador\n(HTML/CSS/JS)"];
+subgraph cluster_a { label="Servidor Node.js + Express"; style=rounded; color="#7A4A1E";
+ api [label="API REST\n(routes)"]; jwt [label="Seguridad\nJWT + roles"]; ctrl [label="Controladores"]; svc [label="Servicios\n(bcrypt)"]; orm [label="Mongoose\n(modelos)"]; }
+db [label="MongoDB\n(taskwood)", shape=cylinder];
+nav -> api [label="fetch + Bearer token"]; api -> jwt; api -> ctrl; ctrl -> svc; ctrl -> orm; svc -> orm; orm -> db;
+}

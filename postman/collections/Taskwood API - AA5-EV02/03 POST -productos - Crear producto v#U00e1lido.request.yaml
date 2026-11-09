@@ -1,0 +1,23 @@
+$kind: http-request
+name: 03 POST /productos - Crear producto válido
+description: Crea un producto con los 4 campos requeridos.
+url: http://localhost:3000/productos
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nombre": "Tablero MDF 15mm",
+      "categoria": "Madera",
+      "stock": 25,
+      "minimo": 10
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201 Created", () => pm.response.to.have.status(201));
+      pm.test("Mensaje de confirmación", () => pm.expect(pm.response.json().mensaje).to.eql("Producto guardado correctamente"));
+    language: text/javascript
+order: 3000

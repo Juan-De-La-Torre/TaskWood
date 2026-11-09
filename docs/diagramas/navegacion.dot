@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; fontname="Arial"; node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, fillcolor="#FBF3E8", color="#7A4A1E"]; edge [color="#7A4A1E", fontname="Arial", fontsize=10];
+login [label="Inicio de sesión\n(inicio de sesion.html)"]; inv [label="Gestión de inventario\n(html2.html)"]; modal [label="Modal\nNuevo / Editar producto"]; conf [label="Confirmar eliminación"]; ped [label="Pedidos\n(pendiente)", fillcolor="#EEEEEE"]; des [label="Despachos\n(pendiente)", fillcolor="#EEEEEE"]; rep [label="Reportes\n(pendiente)", fillcolor="#EEEEEE"]; usr [label="Usuarios\n(API lista, UI pendiente)", fillcolor="#EEEEEE"];
+login -> inv [label="credenciales válidas"]; inv -> login [label="cerrar sesión"]; inv -> modal [label="+ Nuevo / Editar"]; modal -> inv [label="Guardar / Cancelar"]; inv -> conf [label="Eliminar"]; conf -> inv; inv -> ped; inv -> des; inv -> rep; inv -> usr;
+}
