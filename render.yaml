@@ -1,0 +1,22 @@
+# Blueprint de Render para Taskwood (plan gratuito).
+# Requiere el repositorio conectado y la cadena de MongoDB Atlas.
+services:
+  - type: web
+    name: taskwood-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /salud
+    envVars:
+      - key: MONGODB_URI
+        sync: false          # se pega en el panel de Render
+      - key: JWT_SECRET
+        generateValue: true  # Render genera un secreto aleatorio
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        value: https://taskwood-ga10.netlify.app
+      - key: NODE_ENV
+        value: production

@@ -1,0 +1,6 @@
+/auth/*      https://taskwood-api.onrender.com/auth/:splat      200
+/productos   https://taskwood-api.onrender.com/productos        200
+/productos/* https://taskwood-api.onrender.com/productos/:splat 200
+/usuarios    https://taskwood-api.onrender.com/usuarios         200
+/usuarios/*  https://taskwood-api.onrender.com/usuarios/:splat  200
+/salud       https://taskwood-api.onrender.com/salud            200

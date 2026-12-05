@@ -1,0 +1,35 @@
+[[redirects]]
+  from = "/auth/*"
+  to = "https://taskwood-api.onrender.com/auth/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/productos"
+  to = "https://taskwood-api.onrender.com/productos"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/productos/*"
+  to = "https://taskwood-api.onrender.com/productos/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/usuarios"
+  to = "https://taskwood-api.onrender.com/usuarios"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/usuarios/*"
+  to = "https://taskwood-api.onrender.com/usuarios/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/salud"
+  to = "https://taskwood-api.onrender.com/salud"
+  status = 200
+  force = true
