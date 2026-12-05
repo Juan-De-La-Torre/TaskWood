@@ -5,6 +5,7 @@ identificar productos en **stock bajo**, buscar por nombre y registrar, editar o
 El módulo de pedidos está diseñado y su modelo de datos queda documentado para la siguiente entrega.
 
 - **Sitio publicado:** <https://taskwood-ga10.netlify.app>
+- **API publicada:** <https://taskwood-api.onrender.com/salud>
 - **Repositorio:** <https://github.com/Juan-De-La-Torre/TaskWood>
 
 ## Stack
@@ -100,12 +101,15 @@ dominio del sitio, sin cambiar el código del frontend.
 ## Documentación
 
 - [Modelo relacional y justificación de MongoDB](docs/modelo-relacional/Modelo_Relacional_Taskwood.pdf)
+- [Manual técnico actualizado](docs/manual-tecnico.md)
 - [Diccionario y operación de la base de datos](docs/base-de-datos/README.md)
 - [Prototipo de interfaz](docs/prototipo/README.md)
+- [Plan, casos y reporte de pruebas](docs/pruebas)
+- [Requerimientos y modelo de negocio](docs/analisis)
 - [Guía de despliegue](docs/despliegue/DEPLOY.md)
 - [Diagramas de arquitectura y clases](docs/diagramas)
 
 ## Autores
 
-Juan Manuel De La Torre Chara · Juan Sebastián Mera Gómez · Andrés Cifuentes Gámez · Cristian Cronteras  
+Juan Manuel De La Torre Chara · Juan Sebastián Mera Gómez · Yilber Andrés Cifuentes Gámez · Cristian Camilo Contreras Melo  
 Análisis y Desarrollo de Software · Ficha 3336180 · SENA

@@ -28,6 +28,17 @@ física se hizo en **MongoDB**. No se modificó el código de la aplicación.
 Relaciones: `Usuario 1:N Pedido`, `Cliente 1:N Pedido`, `Pedido 1:N DetallePedido` y
 `Producto 1:N DetallePedido`. `DetallePedido` resuelve el muchos a muchos entre pedidos y productos.
 
+## Alcance y relación con GA6
+
+El modelo **completo del negocio** se diseñó en la evidencia GA6
+([`../analisis/Modelo_de_negocio_Taskwood_GA6-AA1-EV01.pdf`](../analisis/Modelo_de_negocio_Taskwood_GA6-AA1-EV01.pdf)):
+siete tablas con clientes, pedidos, empleados, tareas, categorías, materiales y el detalle de
+materiales por tarea.
+
+Esta entrega documenta el modelo del **alcance implementado** (Usuario y Producto) y deja Cliente,
+Pedido y DetallePedido como diseño para la siguiente iteración. La distinción está explicada en el
+PDF (sección 3.3) para que el diseño no se confunda con lo que ya está en producción.
+
 ## Por qué MongoDB
 
 El modelo lógico es la referencia; la implementación física es documental. La decisión se defiende
